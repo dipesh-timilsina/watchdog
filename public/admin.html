@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Admin — Watchdog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">W</span><span>watchdog<span class="brand-dot">.</span></span></a><div class="topbar-right"><a class="admin-link" href="/">← Public dashboard</a></div></header>
+  <main class="container admin-container">
+    <section id="login-view" class="login-panel">
+      <div class="eyebrow">RESTRICTED ACCESS</div><h1>Admin sign in<span>.</span></h1>
+      <p>Sign in to manage your monitored websites and settings.</p>
+      <form id="login-form"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Sign in securely <span>→</span></button><div id="login-error" class="form-message" role="alert"></div></form>
+      <div class="login-foot">Private administrator area · No public registration</div>
+    </section>
+    <section id="admin-view" hidden>
+      <div class="admin-heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>Website management<span>.</span></h1><p>Manage the sites monitored by Watchdog.</p></div><button id="logout" class="secondary-button">Sign out</button></div>
+      <div class="admin-stats"><div><span>CHECK INTERVAL</span><strong>5 minutes</strong></div><div><span>AUTOMATIC CLEANUP</span><strong>Every Sunday · 03:00</strong></div><div><span>MONITORING</span><strong class="green">Running automatically</strong></div></div>
+      <section class="admin-card"><div class="admin-card-heading"><div><h2>Add a website</h2><p>New sites are checked automatically.</p></div></div>
+        <form id="add-form" class="add-form"><label><span>Display name</span><input id="site-name" maxlength="120" placeholder="e.g. My Portfolio" required></label><label><span>Website URL</span><input id="site-url" type="url" placeholder="https://example.com" required></label><button type="submit">Add website +</button></form><div id="add-message" class="form-message" role="status"></div>
+      </section>
+      <section class="admin-card"><div class="admin-card-heading"><div><h2>Registered websites</h2><p>Disabling a site pauses checks without deleting its history.</p></div><span id="site-count" class="count-pill">— sites</span></div><div id="admin-sites" class="admin-site-list">Loading websites…</div></section>
+    </section>
+  </main>
+</body>
+</html>
