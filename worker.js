@@ -122,8 +122,14 @@ async function checkWebsite(site) {
   }
 }
 async function recordCheck(sql, site, result) {
-  const query = "WITH new_check AS (INSERT INTO checks (website_id,status,status_code,response_time_ms,error_message) VALUES ($1,$2,$3,$4,$5) RETURNING id,status), previous_check AS (SELECT status FROM checks WHERE website_id=$1 ORDER BY checked_at DESC,id DESC LIMIT 1), active_incident AS (SELECT id FROM incidents WHERE website_id=$1 AND ended_at IS NULL ORDER BY started_at DESC LIMIT 1), opened AS (INSERT INTO incidents (website_id,reason) SELECT $1,COALESCE($5,'Repeated monitoring failure') WHERE (SELECT status FROM new_check)='DOWN' AND (SELECT status FROM previous_check)='DOWN' AND NOT EXISTS (SELECT 1 FROM active_incident) RETURNING id), resolved AS (UPDATE incidents SET ended_at=NOW() WHERE id=(SELECT id FROM active_incident) AND (SELECT status FROM new_check)<>'DOWN' RETURNING id) SELECT id FROM new_check";
-  await sql.query(query, [site.id, result.status, result.statusCode, result.responseTimeMs, result.errorMessage]);
+  const previous = await sql.query("SELECT status FROM checks WHERE website_id=$1 ORDER BY checked_at DESC,id DESC LIMIT 1", [site.id]);
+  await sql.query("INSERT INTO checks (website_id,status,status_code,response_time_ms,error_message) VALUES ($1,$2,$3,$4,$5)", [site.id, result.status, result.statusCode, result.responseTimeMs, result.errorMessage]);
+  const active = await sql.query("SELECT id FROM incidents WHERE website_id=$1 AND ended_at IS NULL ORDER BY started_at DESC LIMIT 1", [site.id]);
+  if (result.status === "DOWN" && previous[0]?.status === "DOWN" && !active.length) {
+    await sql.query("INSERT INTO incidents (website_id,reason) VALUES ($1,$2)", [site.id, result.errorMessage || "Repeated monitoring failure"]);
+  } else if (result.status !== "DOWN" && active.length) {
+    await sql.query("UPDATE incidents SET ended_at=NOW() WHERE id=$1 AND ended_at IS NULL", [active[0].id]);
+  }
 }
 async function monitor(env) {
   await ensureSchema(env);
@@ -163,6 +169,15 @@ async function api(request, env) {
   if (method === "GET" && path === "/api/public/websites") {
     const rows = await sql.query("SELECT w.id,w.name,w.url,latest.status,latest.status_code,latest.response_time_ms,latest.error_message,latest.checked_at FROM websites w LEFT JOIN LATERAL (SELECT status,status_code,response_time_ms,error_message,checked_at FROM checks WHERE website_id=w.id ORDER BY checked_at DESC,id DESC LIMIT 1) latest ON TRUE WHERE w.enabled=TRUE ORDER BY w.id");
     return json(rows);
+  }
+  if (method === "GET" && path === "/api/public/analytics") {
+    const [stats, history] = await Promise.all([
+      sql.query("SELECT w.id AS website_id, ROUND(100.0 * COUNT(*) FILTER (WHERE c.status <> 'DOWN' AND c.checked_at >= NOW() - INTERVAL '24 hours') / NULLIF(COUNT(*) FILTER (WHERE c.checked_at >= NOW() - INTERVAL '24 hours'),0),1) AS uptime_24h, ROUND(100.0 * COUNT(*) FILTER (WHERE c.status <> 'DOWN' AND c.checked_at >= NOW() - INTERVAL '7 days') / NULLIF(COUNT(*) FILTER (WHERE c.checked_at >= NOW() - INTERVAL '7 days'),0),1) AS uptime_7d, ROUND(AVG(c.response_time_ms) FILTER (WHERE c.status <> 'DOWN' AND c.checked_at >= NOW() - INTERVAL '24 hours')) AS avg_response_ms FROM websites w LEFT JOIN checks c ON c.website_id=w.id WHERE w.enabled=TRUE GROUP BY w.id ORDER BY w.id"),
+      sql.query("SELECT w.id AS website_id,c.status,c.response_time_ms,c.checked_at FROM websites w CROSS JOIN LATERAL (SELECT status,response_time_ms,checked_at FROM checks WHERE website_id=w.id AND checked_at >= NOW() - INTERVAL '24 hours' ORDER BY checked_at DESC LIMIT 48) c WHERE w.enabled=TRUE ORDER BY w.id,c.checked_at ASC")
+    ]);
+    const overall = await sql.query("SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE status <> 'DOWN') / NULLIF(COUNT(*),0),1) AS uptime_24h, ROUND(AVG(response_time_ms) FILTER (WHERE status <> 'DOWN')) AS avg_response_ms FROM checks WHERE checked_at >= NOW() - INTERVAL '24 hours'");
+    const overall7 = await sql.query("SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE status <> 'DOWN') / NULLIF(COUNT(*),0),1) AS uptime_7d FROM checks WHERE checked_at >= NOW() - INTERVAL '7 days'");
+    return json({ sites: stats, history, overall: { ...(overall[0] || {}), uptime_7d: overall7[0]?.uptime_7d ?? null } });
   }
   if (method === "GET" && path === "/api/public/incidents") {
     const rows = await sql.query("SELECT i.id,w.name,i.started_at,i.ended_at,i.reason FROM incidents i JOIN websites w ON w.id=i.website_id ORDER BY i.started_at DESC LIMIT 20");
