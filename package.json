@@ -1,22 +1,18 @@
 {
   "name": "watchdog",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Personal website uptime monitoring dashboard",
-  "main": "server.js",
+  "type": "module",
+  "description": "Personal website uptime monitoring dashboard on Cloudflare Workers",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler types"
   },
-  "engines": { "node": ">=20" },
   "dependencies": {
-    "connect-pg-simple": "^10.0.0",
-    "dotenv": "^16.4.7",
-    "express": "^5.1.0",
-    "express-rate-limit": "^8.1.0",
-    "express-session": "^1.18.2",
-    "helmet": "^8.1.0",
-    "node-cron": "^4.2.1",
-    "pg": "^8.16.3"
+    "@neondatabase/serverless": "^1.0.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }
