@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Live uptime and performance monitoring for selected websites.">
+  <title>Watchdog — Website Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">W</span><span>watchdog<span class="brand-dot">.</span></span></a>
+    <div class="topbar-right"><span class="live-indicator"><i></i> LIVE MONITORING</span><a class="admin-link" href="/admin">Admin <span>↗</span></a></div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL INFRASTRUCTURE MONITOR</div>
+      <h1>Everything running.<br><span>One place to know.</span></h1>
+      <p class="hero-copy">A live overview of website availability and performance.</p>
+      <div class="last-updated">Monitoring every 5 minutes <span>·</span> <span id="updated">Refreshing…</span></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Monitoring summary">
+      <article class="summary-card"><span class="summary-label">MONITORED SITES</span><strong id="total">—</strong><span class="summary-foot">Registered websites</span></article>
+      <article class="summary-card"><span class="summary-label">ONLINE</span><strong class="green" id="online">—</strong><span class="summary-foot">Responding normally</span></article>
+      <article class="summary-card"><span class="summary-label">DEGRADED</span><strong class="yellow" id="degraded">—</strong><span class="summary-foot">Responding with errors</span></article>
+      <article class="summary-card"><span class="summary-label">OFFLINE</span><strong class="red" id="offline">—</strong><span class="summary-foot">Repeated check failures</span></article>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><div class="eyebrow">YOUR INFRASTRUCTURE</div><h2>Website status</h2></div><span class="section-note">Auto-refreshes every 30 seconds</span></div>
+      <div id="websites" class="site-list"><div class="loading-card">Loading monitored websites…</div></div>
+    </section>
+
+    <section class="section incident-section">
+      <div class="section-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Incident history</h2></div><span class="section-note">Most recent 20 events</span></div>
+      <div id="incidents" class="incident-list"><div class="loading-card">Loading incident history…</div></div>
+    </section>
+    <footer><span>WATCHDOG <b>PERSONAL EDITION</b></span><span>Monitoring with care. <a href="/admin">Admin access ↗</a></span></footer>
+  </main>
+</body>
+</html>
