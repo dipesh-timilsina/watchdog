@@ -212,7 +212,7 @@ async function api(request, env) {
         throw error;
       }
     }
-    const match = path.match(/^\\/api\\/admin\\/websites\\/(\\d+)$/);
+    const match = path.match(/^\/api\/admin\/websites\/(\d+)$/);
     if (match) {
       const id = Number(match[1]);
       if (!Number.isSafeInteger(id) || id < 1) return json({ error: "Invalid website ID." }, 400);
