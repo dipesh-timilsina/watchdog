@@ -95,6 +95,10 @@ function validUrl(value) {
 async function bodyJson(request) {
   try { return await request.json(); } catch { return null; }
 }
+function httpErrorDescription(status) {
+  const descriptions = {400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',408:'Request Timeout',410:'Gone',422:'Unprocessable Content',429:'Too Many Requests',500:'Internal Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout',505:'HTTP Version Not Supported'};
+  return descriptions[status] || (status >= 500 ? 'Server Error' : status >= 400 ? 'HTTP Error' : 'Unexpected Response');
+}
 async function checkWebsite(site) {
   const start = Date.now();
   try {
@@ -107,7 +111,7 @@ async function checkWebsite(site) {
     const elapsed = Date.now() - start;
     const status = response.status >= 500 ? "DOWN" : response.status >= 400 ? "DEGRADED" : "UP";
     try { await response.body?.cancel(); } catch {}
-    return { status, statusCode: response.status, responseTimeMs: elapsed, errorMessage: null };
+    return { status, statusCode: response.status, responseTimeMs: elapsed, errorMessage: response.status >= 400 ? 'HTTP ' + response.status + ' — ' + httpErrorDescription(response.status) : null };
   } catch (error) {
     return {
       status: "DOWN",
@@ -157,7 +161,7 @@ async function api(request, env) {
     return json(rows[0] || {});
   }
   if (method === "GET" && path === "/api/public/websites") {
-    const rows = await sql.query("SELECT w.id,w.name,w.url,latest.status,latest.status_code,latest.response_time_ms,latest.checked_at FROM websites w LEFT JOIN LATERAL (SELECT status,status_code,response_time_ms,checked_at FROM checks WHERE website_id=w.id ORDER BY checked_at DESC,id DESC LIMIT 1) latest ON TRUE WHERE w.enabled=TRUE ORDER BY w.id");
+    const rows = await sql.query("SELECT w.id,w.name,w.url,latest.status,latest.status_code,latest.response_time_ms,latest.error_message,latest.checked_at FROM websites w LEFT JOIN LATERAL (SELECT status,status_code,response_time_ms,error_message,checked_at FROM checks WHERE website_id=w.id ORDER BY checked_at DESC,id DESC LIMIT 1) latest ON TRUE WHERE w.enabled=TRUE ORDER BY w.id");
     return json(rows);
   }
   if (method === "GET" && path === "/api/public/incidents") {
