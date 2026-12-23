@@ -8,4 +8,4 @@ binding = "ASSETS"
 run_worker_first = ["/api/*", "/admin", "/admin/"]
 
 [triggers]
-crons = ["*/5 * * * *", "15 21 * * 6"]
+crons = ["*/2 * * * *", "15 21 * * 6"]
