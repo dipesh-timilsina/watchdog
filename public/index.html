@@ -27,10 +27,10 @@
     </section>
 
     <section class="summary-grid" aria-label="Monitoring summary">
-      <article class="summary-card"><span class="summary-label">MONITORED SITES</span><strong id="total">—</strong><span class="summary-foot">Registered websites</span></article>
-      <article class="summary-card"><span class="summary-label">ONLINE</span><strong class="green" id="online">—</strong><span class="summary-foot">Responding normally</span></article>
-      <article class="summary-card"><span class="summary-label">DEGRADED</span><strong class="yellow" id="degraded">—</strong><span class="summary-foot">Responding with errors</span></article>
-      <article class="summary-card"><span class="summary-label">OFFLINE</span><strong class="red" id="offline">—</strong><span class="summary-foot">Repeated check failures</span></article>
+      <button class="summary-card" type="button" data-site-filter="ALL"><span class="summary-label">MONITORED SITES</span><strong id="total">—</strong><span class="summary-foot">Click to view websites</span></button>
+      <button class="summary-card" type="button" data-site-filter="UP"><span class="summary-label">ONLINE</span><strong class="green" id="online">—</strong><span class="summary-foot">Click to view websites</span></button>
+      <button class="summary-card" type="button" data-site-filter="DEGRADED"><span class="summary-label">DEGRADED</span><strong class="yellow" id="degraded">—</strong><span class="summary-foot">Click to view websites</span></button>
+      <button class="summary-card" type="button" data-site-filter="DOWN"><span class="summary-label">OFFLINE</span><strong class="red" id="offline">—</strong><span class="summary-foot">Click to view websites</span></button>
     </section>
 
     <section class="performance-strip" aria-label="Availability overview">
@@ -40,8 +40,8 @@
       <article class="performance-card incident-card-metric"><div class="performance-card-top"><span class="performance-icon" aria-hidden="true">!</span><span class="summary-label">ACTIVE INCIDENTS</span></div><strong id="activeIncidents">—</strong><span class="summary-foot">Currently open</span></article>
     </section>
 
-    <section class="section">
-      <div class="section-heading"><div><div class="eyebrow">YOUR INFRASTRUCTURE</div><h2>Website status</h2></div><span class="section-note">Auto-refreshes every 30 seconds · Timeline shows recent checks</span></div>
+    <section class="section website-section" id="websiteSection" hidden>
+      <div class="section-heading"><div><div class="eyebrow">YOUR INFRASTRUCTURE</div><h2 id="websiteHeading">All monitored websites</h2></div><button class="close-sites" id="closeWebsites" type="button">← Back to overview</button></div>
       <div id="websites" class="site-list"><div class="loading-card">Loading monitored websites…</div></div>
     </section>
 
