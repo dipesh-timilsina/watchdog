@@ -37,3 +37,21 @@
  .timeline{gap:2px;height:14px}
 }
 @media(max-width:400px){.performance-card{padding:15px}.performance-card strong{font-size:22px}.site-card{padding:15px}}
+
+/* Refined performance metric cards only */
+.performance-strip{gap:15px;margin-bottom:64px}
+.performance-card{position:relative;overflow:hidden;min-height:142px;padding:20px 21px 18px;background:linear-gradient(145deg,rgba(25,38,63,.96),rgba(14,23,41,.96));border:1px solid rgba(163,180,211,.17);box-shadow:0 10px 28px rgba(0,0,0,.12);transition:transform .2s ease,border-color .2s ease}
+.performance-card:hover{transform:translateY(-3px);border-color:rgba(163,180,211,.32)}
+.performance-card:after{content:"";position:absolute;right:-32px;bottom:-52px;width:112px;height:112px;border-radius:50%;background:var(--card-glow,rgba(155,140,255,.09));filter:blur(2px);pointer-events:none}
+.performance-card-top{display:flex;align-items:center;gap:11px;min-height:28px}
+.performance-card .summary-label{font-size:9px;letter-spacing:1.25px;color:#aab6cc}
+.performance-icon{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:rgba(155,140,255,.13);color:#b8adff;font-size:17px;font-weight:700}
+.performance-card strong{position:relative;z-index:1;font-size:32px;letter-spacing:-.8px;margin:13px 0 5px;color:#f2f5ff}
+.performance-card .summary-foot{position:relative;z-index:1;font-size:11px;color:#a0aec4}
+.uptime-card{--card-glow:rgba(74,222,160,.09)}
+.uptime-card .performance-icon{background:rgba(74,222,160,.12);color:#6ee7b7}
+.response-card{--card-glow:rgba(155,140,255,.12)}
+.incident-card-metric{--card-glow:rgba(246,199,107,.1)}
+.incident-card-metric .performance-icon{background:rgba(246,199,107,.12);color:#f6c76b}
+@media(max-width:760px){.performance-strip{gap:11px}.performance-card{min-height:132px;padding:16px}.performance-card strong{font-size:27px}.performance-card .summary-label{font-size:8px;letter-spacing:.9px}.performance-card .summary-foot{font-size:10px}}
+@media(max-width:400px){.performance-card{padding:14px}.performance-card-top{gap:8px}.performance-icon{width:27px;height:27px;flex-basis:27px}}
