@@ -5,7 +5,7 @@ A personal website-monitoring dashboard with a public read-only status page and 
 ## Features
 - Public dashboard for website availability, latest response times, and incident history.
 - Private admin login for adding, editing, pausing, and deleting monitored websites.
-- Automatic checks every **5 minutes**, independent of dashboard visitors.
+- Automatic checks every **2 minutes**, independent of dashboard visitors.
 - A website is considered offline only after **two consecutive failed checks**.
 - HTTP 2xx/3xx = UP, HTTP 4xx = DEGRADED, HTTP 5xx/network/timeout = DOWN.
 - Weekly cleanup at **Sunday 03:00 Nepal time**.
@@ -16,7 +16,7 @@ Cloudflare Workers, Workers Static Assets, Neon PostgreSQL, `@neondatabase/serve
 
 ## Cloudflare schedules
 Cloudflare Cron Triggers use UTC:
-- `*/5 * * * *` — website checks every five minutes.
+- `*/2 * * * *` — website checks every two minutes.
 - `15 21 * * 6` — Saturday 21:15 UTC, which is Sunday 03:00 in Nepal (UTC+05:45).
 
 Cron changes can take up to 15 minutes to propagate. A scheduled run may be missed while a new trigger is propagating.
