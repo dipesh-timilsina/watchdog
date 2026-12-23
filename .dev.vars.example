@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for local Wrangler development.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+ADMIN_PASSWORD=replace-with-a-long-unique-password
+SESSION_SECRET=replace-with-a-long-random-secret
