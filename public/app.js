@@ -64,14 +64,15 @@ async function loadDashboard() {
       return `
       <article class="site-card compact-site-card" data-site-status="${esc(site.status)}">
         <div class="site-summary-row">
-          <div class="site-name">${esc(site.name)}</div>
-          <div class="site-summary-actions">
-            ${statusMarkup(site.status)}
-            <details class="site-details">
-              <summary>Show details</summary>
-              <div class="site-details-content">
-                <a class="site-url" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url)}</a>
-                ${site.error_message ? `<div class="site-error">${esc(site.error_message)}</div>` : ""}
+          <span class="site-status-dot status-dot-${site.status === "UP" ? "up" : site.status === "DOWN" ? "down" : site.status === "DEGRADED" ? "degraded" : "pending"}" role="img" aria-label="${esc(site.status)}" title="${esc(site.status)}"></span>
+          <div class="site-identity-text">
+            <div class="site-name">${esc(site.name)}</div>
+            <a class="site-url" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url)}</a>
+            ${site.error_message ? `<div class="site-error">${esc(site.error_message)}</div>` : ""}
+          </div>
+          <details class="site-details">
+            <summary>Show details</summary>
+            <div class="site-details-content">
                 <div class="site-history"><div class="history-heading"><span>RECENT CHECKS</span><span>${checks.length} samples · up to 24h</span></div>${timelineMarkup(checks)}</div>
                 <div class="site-metrics">
                   <div class="metric"><strong>${site.response_time_ms == null ? "—" : esc(site.response_time_ms + " ms")}</strong><span>LAST RESPONSE</span></div>
@@ -81,8 +82,7 @@ async function loadDashboard() {
                   <div class="response-trend"><div class="history-heading"><span>RESPONSE TREND</span><span>Recent checks</span></div>${sparklineMarkup(checks)}</div>
                 </div>
               </div>
-            </details>
-          </div>
+          </details>
         </div>
       </article>`;
     }).join("") : '<div class="loading-card">No websites are registered yet.</div>';
