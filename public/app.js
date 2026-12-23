@@ -62,7 +62,7 @@ async function loadDashboard() {
       const siteStats = stats.get(String(site.id)) || {};
       const checks = history.get(String(site.id)) || [];
       return `
-      <article class="site-card">
+      <article class="site-card" data-site-status="${esc(site.status)}">
         <div class="site-main">
           <div class="site-identity"><div><div class="site-name">${esc(site.name)}</div><a class="site-url" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url)}</a></div><div class="site-state">${statusMarkup(site.status)}${site.error_message ? `<div class="site-error">${esc(site.error_message)}</div>` : ""}</div></div>
           <div class="site-history"><div class="history-heading"><span>RECENT CHECKS</span><span>${checks.length} samples · up to 24h</span></div>${timelineMarkup(checks)}</div>
@@ -87,5 +87,20 @@ async function loadDashboard() {
     $("websites").innerHTML = '<div class="loading-card">Could not connect to the monitoring service. Please refresh shortly.</div>';
   }
 }
+
+document.querySelectorAll("[data-site-filter]").forEach(card => card.addEventListener("click", () => {
+  const filter = card.dataset.siteFilter;
+  const titles = {ALL:"All monitored websites",UP:"Online websites",DEGRADED:"Degraded websites",DOWN:"Offline websites"};
+  $("websiteHeading").textContent = titles[filter] || titles.ALL;
+  document.querySelectorAll("#websites .site-card").forEach(site => {
+    site.hidden = filter !== "ALL" && site.dataset.siteStatus !== filter;
+  });
+  $("websiteSection").hidden = false;
+  $("websiteSection").scrollIntoView({behavior:"smooth",block:"start"});
+}));
+$("closeWebsites").addEventListener("click", () => {
+  $("websiteSection").hidden = true;
+  document.querySelector(".summary-grid").scrollIntoView({behavior:"smooth",block:"center"});
+});
 loadDashboard();
 setInterval(loadDashboard, 30000);
