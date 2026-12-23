@@ -88,19 +88,28 @@ async function loadDashboard() {
   }
 }
 
-document.querySelectorAll("[data-site-filter]").forEach(card => card.addEventListener("click", () => {
-  const filter = card.dataset.siteFilter;
-  const titles = {ALL:"All monitored websites",UP:"Online websites",DEGRADED:"Degraded websites",DOWN:"Offline websites"};
-  $("websiteHeading").textContent = titles[filter] || titles.ALL;
-  document.querySelectorAll("#websites .site-card").forEach(site => {
-    site.hidden = filter !== "ALL" && site.dataset.siteStatus !== filter;
-  });
-  $("websiteSection").hidden = false;
-  $("websiteSection").scrollIntoView({behavior:"smooth",block:"start"});
-}));
-$("closeWebsites").addEventListener("click", () => {
-  $("websiteSection").hidden = true;
-  document.querySelector(".summary-grid").scrollIntoView({behavior:"smooth",block:"center"});
+// Delegate clicks from the document so the cards remain interactive after refreshes.
+document.addEventListener("click", event => {
+  const card = event.target.closest("[data-site-filter]");
+  if (card) {
+    const filter = card.dataset.siteFilter;
+    const titles = {ALL:"All monitored websites",UP:"Online websites",DEGRADED:"Degraded websites",DOWN:"Offline websites"};
+    const heading = $("websiteHeading");
+    const section = $("websiteSection");
+    if (!heading || !section) return;
+    heading.textContent = titles[filter] || titles.ALL;
+    document.querySelectorAll("#websites .site-card").forEach(site => {
+      site.hidden = filter !== "ALL" && site.dataset.siteStatus !== filter;
+    });
+    section.hidden = false;
+    section.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  if (event.target.closest("#closeWebsites")) {
+    const section = $("websiteSection");
+    if (section) section.hidden = true;
+    document.querySelector(".summary-grid")?.scrollIntoView({behavior:"smooth",block:"center"});
+  }
 });
 loadDashboard();
 setInterval(loadDashboard, 30000);
