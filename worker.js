@@ -1,14 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 
-const DEFAULT_SITES = [
-  ["Personal Portfolio", "https://timilsinadipesh.com.np/"],
-  ["DT DIGITAL", "https://dipesh-timilsina.github.io/dt-digital/"],
-  ["Create MY CV", "https://createmycv.vercel.app/"],
-  ["MyEasyBill", "https://myeasybill.vercel.app/"],
-  ["BuyList", "https://yourbuylist.vercel.app/"],
-  ["MyAppointment", "https://appointmentscheduler.ethiodeploy.app/"],
-  ["SyncText", "https://synctext.vercel.app/"]
-];
+
 const COOKIE = "watchdog.sid";
 const SESSION_SECONDS = 28800;
 const TIMEOUT_MS = 12000;
@@ -33,9 +25,6 @@ async function ensureSchema(env) {
         "CREATE INDEX IF NOT EXISTS login_attempts_ip_time_idx ON login_attempts(ip_hash, attempted_at DESC)"
       ];
       for (const statement of statements) await sql.query(statement);
-      for (const site of DEFAULT_SITES) {
-        await sql.query("INSERT INTO websites (name, url) VALUES ($1, $2) ON CONFLICT (url) DO NOTHING", site);
-      }
     })().catch(error => {
       schemaReady = null;
       throw error;
