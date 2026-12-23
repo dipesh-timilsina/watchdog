@@ -261,7 +261,7 @@ export default {
       }
     }
     if (url.pathname === "/admin" || url.pathname === "/admin/") {
-      url.pathname = "/admin.html";
+      url.pathname = "/admin";
       return env.ASSETS.fetch(new Request(url, request));
     }
     return env.ASSETS.fetch(request);
