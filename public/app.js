@@ -29,7 +29,7 @@ async function loadDashboard() {
     $("websites").innerHTML = websites.length ? websites.map(site => `
       <article class="site-card">
         <div><div class="site-name">${esc(site.name)}</div><a class="site-url" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url)}</a></div>
-        <div>${statusMarkup(site.status)}</div>
+        <div>${statusMarkup(site.status)}${site.error_message ? `<div class="site-error">${esc(site.error_message)}</div>` : ""}</div>
         <div class="metric"><strong>${site.response_time_ms == null ? "—" : esc(site.response_time_ms + " ms")}</strong><span>RESPONSE</span></div>
         <div class="metric"><strong>${esc(timeAgo(site.checked_at))}</strong><span>LAST CHECK</span></div>
       </article>`).join("") : '<div class="loading-card">No websites are registered yet.</div>';
