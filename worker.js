@@ -264,7 +264,7 @@ export default {
   },
   async scheduled(controller, env) {
     try {
-      if (controller.cron === "*/5 * * * *") await monitor(env);
+      if (controller.cron === "*/2 * * * *") await monitor(env);
       if (controller.cron === "15 21 * * 6") await cleanup(env);
     } catch (error) {
       console.error("Scheduled Watchdog task failed:", error?.message || error);
