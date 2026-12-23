@@ -55,3 +55,15 @@
 .incident-card-metric .performance-icon{background:rgba(246,199,107,.12);color:#f6c76b}
 @media(max-width:760px){.performance-strip{gap:11px}.performance-card{min-height:132px;padding:16px}.performance-card strong{font-size:27px}.performance-card .summary-label{font-size:8px;letter-spacing:.9px}.performance-card .summary-foot{font-size:10px}}
 @media(max-width:400px){.performance-card{padding:14px}.performance-card-top{gap:8px}.performance-icon{width:27px;height:27px;flex-basis:27px}}
+
+/* Click-to-filter website overview */
+.summary-card{appearance:none;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.summary-card:hover,.summary-card:focus-visible{transform:translateY(-3px);border-color:rgba(155,140,255,.55);outline:none;background:linear-gradient(145deg,rgba(30,42,70,.98),rgba(16,25,45,.98))}
+.summary-card:focus-visible{box-shadow:0 0 0 3px rgba(155,140,255,.2)}
+.summary-card .summary-foot{display:block}
+.website-section[hidden]{display:none}
+.website-section{scroll-margin-top:28px;margin-top:-22px;padding-top:10px}
+.site-card[hidden]{display:none}
+.close-sites{border:1px solid var(--line);border-radius:9px;background:rgba(17,26,45,.85);color:#b9c4d8;padding:10px 13px;font:500 11px "DM Sans",sans-serif;cursor:pointer}
+.close-sites:hover{border-color:rgba(155,140,255,.5);color:#fff}
+@media(max-width:760px){.close-sites{padding:9px 10px;font-size:10px}}
