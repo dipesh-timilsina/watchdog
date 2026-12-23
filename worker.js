@@ -84,10 +84,10 @@ async function sessionHash(request, env, sql) {
 function validUrl(value) {
   try {
     const u = new URL(value);
-    const h = u.hostname.toLowerCase().replace(/^\\[|\\]$/g, "");
+    const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
     if (!["http:", "https:"].includes(u.protocol) || !h || u.username || u.password) return false;
     if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local")) return false;
-    if (/^(127\\.|10\\.|192\\.168\\.|169\\.254\\.|0\\.)/.test(h) || /^172\\.(1[6-9]|2\\d|3[01])\\./.test(h)) return false;
+    if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h)) return false;
     if (h === "::1" || h.startsWith("::ffff:") || h.startsWith("fc") || h.startsWith("fd") || h.startsWith("fe80:")) return false;
     return true;
   } catch { return false; }
