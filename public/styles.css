@@ -67,3 +67,26 @@
 .close-sites{border:1px solid var(--line);border-radius:9px;background:rgba(17,26,45,.85);color:#b9c4d8;padding:10px 13px;font:500 11px "DM Sans",sans-serif;cursor:pointer}
 .close-sites:hover{border-color:rgba(155,140,255,.5);color:#fff}
 @media(max-width:760px){.close-sites{padding:9px 10px;font-size:10px}}
+
+/* Compact website status list with optional per-site details */
+.compact-site-card{display:block;padding:0;overflow:hidden}
+.site-summary-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 19px}
+.site-summary-row .site-name{font-size:13px}
+.site-summary-actions{display:flex;align-items:center;gap:20px}
+.site-details{font-size:11px}
+.site-details summary{list-style:none;cursor:pointer;color:#b8adff;font-weight:600;padding:7px 10px;border:1px solid rgba(155,140,255,.25);border-radius:8px;white-space:nowrap}
+.site-details summary::-webkit-details-marker{display:none}
+.site-details summary:after{content:"＋";margin-left:8px;color:#9d91ee}
+.site-details[open] summary:after{content:"−"}
+.site-details summary:hover{background:rgba(155,140,255,.09);border-color:rgba(155,140,255,.5)}
+.site-details-content{padding:0 19px 19px;border-top:1px solid var(--line)}
+.site-details-content .site-url{margin-top:14px}
+.site-details-content .site-history{margin-top:16px}
+.site-details-content .site-metrics{margin-top:15px}
+@media(max-width:500px){
+ .site-summary-row{padding:14px;gap:10px}
+ .site-summary-actions{gap:10px}
+ .site-summary-row .site-name{font-size:12px}
+ .site-details summary{font-size:10px;padding:7px 8px}
+ .site-details-content{padding:0 14px 15px}
+}
