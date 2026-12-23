@@ -62,17 +62,27 @@ async function loadDashboard() {
       const siteStats = stats.get(String(site.id)) || {};
       const checks = history.get(String(site.id)) || [];
       return `
-      <article class="site-card" data-site-status="${esc(site.status)}">
-        <div class="site-main">
-          <div class="site-identity"><div><div class="site-name">${esc(site.name)}</div><a class="site-url" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url)}</a></div><div class="site-state">${statusMarkup(site.status)}${site.error_message ? `<div class="site-error">${esc(site.error_message)}</div>` : ""}</div></div>
-          <div class="site-history"><div class="history-heading"><span>RECENT CHECKS</span><span>${checks.length} samples · up to 24h</span></div>${timelineMarkup(checks)}</div>
-        </div>
-        <div class="site-metrics">
-          <div class="metric"><strong>${site.response_time_ms == null ? "—" : esc(site.response_time_ms + " ms")}</strong><span>LAST RESPONSE</span></div>
-          <div class="metric"><strong>${percent(siteStats.uptime_24h)}</strong><span>UPTIME · 24H</span></div>
-          <div class="metric"><strong>${percent(siteStats.uptime_7d)}</strong><span>UPTIME · 7D</span></div>
-          <div class="metric"><strong>${esc(timeAgo(site.checked_at))}</strong><span>LAST CHECK</span></div>
-          <div class="response-trend"><div class="history-heading"><span>RESPONSE TREND</span><span>Recent checks</span></div>${sparklineMarkup(checks)}</div>
+      <article class="site-card compact-site-card" data-site-status="${esc(site.status)}">
+        <div class="site-summary-row">
+          <div class="site-name">${esc(site.name)}</div>
+          <div class="site-summary-actions">
+            ${statusMarkup(site.status)}
+            <details class="site-details">
+              <summary>Show details</summary>
+              <div class="site-details-content">
+                <a class="site-url" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer">${esc(site.url)}</a>
+                ${site.error_message ? `<div class="site-error">${esc(site.error_message)}</div>` : ""}
+                <div class="site-history"><div class="history-heading"><span>RECENT CHECKS</span><span>${checks.length} samples · up to 24h</span></div>${timelineMarkup(checks)}</div>
+                <div class="site-metrics">
+                  <div class="metric"><strong>${site.response_time_ms == null ? "—" : esc(site.response_time_ms + " ms")}</strong><span>LAST RESPONSE</span></div>
+                  <div class="metric"><strong>${percent(siteStats.uptime_24h)}</strong><span>UPTIME · 24H</span></div>
+                  <div class="metric"><strong>${percent(siteStats.uptime_7d)}</strong><span>UPTIME · 7D</span></div>
+                  <div class="metric"><strong>${esc(timeAgo(site.checked_at))}</strong><span>LAST CHECK</span></div>
+                  <div class="response-trend"><div class="history-heading"><span>RESPONSE TREND</span><span>Recent checks</span></div>${sparklineMarkup(checks)}</div>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
       </article>`;
     }).join("") : '<div class="loading-card">No websites are registered yet.</div>';
